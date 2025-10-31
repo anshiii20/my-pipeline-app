@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git url: 'https://github.com/<your-username>/my-pipeline-app.git', branch: 'main'
+                git url: 'https://github.com/anshiii20/my-pipeline-app.git', branch: 'main'
             }
         }
 
