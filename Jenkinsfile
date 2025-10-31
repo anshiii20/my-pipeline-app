@@ -1,5 +1,7 @@
 pipeline {
-    agent any
+    agent {
+        docker { image 'node:18' } // Runs inside Node 18 container (has npm pre-installed)
+    }
 
     stages {
         stage('Checkout') {
@@ -24,7 +26,7 @@ pipeline {
             steps {
                 withSonarQubeEnv('MySonarQube') {
                     sh '''
-                        sonar-scanner \
+                        npx sonar-scanner \
                           -Dsonar.projectKey=my-pipeline-app \
                           -Dsonar.sources=. \
                           -Dsonar.host.url=http://sonarqube:9000
@@ -48,3 +50,4 @@ pipeline {
         }
     }
 }
+
